@@ -1,0 +1,13 @@
+{
+  "name": "AI Library",
+  "image": "/projects/ai.png",
+  "link": "https://ai.riavzon.com/",
+  "github": "https://github.com/Sergo706/ai",
+  "npm": "https://www.npmjs.com/package/@riavzon/ai",
+  "isPublicRepo": true,
+  "release": "2026",
+  "date": "2026",
+  "featured": true,
+  "description": "Embeddable TypeScript AI agent runtime with tool calling, MCP integration, RAG vector search, multi-stage workflows, and crash-resilient durable runs. Scales from local SQLite to multi-replica PostgreSQL and Redis Streams with zero hidden prompts."
+}
+

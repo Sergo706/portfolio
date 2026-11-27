@@ -18,6 +18,13 @@ export default defineNuxtConfig({
   turnstile: {
     siteKey: '0x4AAAAAACi5J_aDDxg04Jkl',
   },
+  sitemap: {
+    zeroRuntime: true,
+    exclude: ['/repo/**', '/sitemap.xml'],
+  },
+  robots: {
+    disallow: ['/repo/', '/api/git-proxy/', ],
+  },
   imports: {
     presets: [
       {

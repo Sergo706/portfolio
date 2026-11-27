@@ -49,9 +49,14 @@ const viewType = computed(() => {
 const branch = computed(() => ['tree', 'blob', 'commits', 'commit'].includes(slug.value[1] ?? '') ? slug.value[2] : undefined);
 const path = computed(() => ['tree', 'blob', 'commits', 'commit'].includes(slug.value[1] ?? '') ? slug.value.slice(3).join('/') : undefined);
 
+useSeoMeta({
+  robots: 'noindex, nofollow'
+});
+
 definePageMeta({
   layout: false
 });
+
 </script>
 
 <template>

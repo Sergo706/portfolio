@@ -16,7 +16,7 @@ const { data: page } = await useAsyncData(path.value, async () =>
   await queryCollection('knowledgeBase').path(path.value).first(),
 );
 
-const { data: surround } = await useAsyncData(`${path.value}-surround`, () => {
+const { data: surround } = await useAsyncData(`surround:${path.value}`, () => {
   return queryCollectionItemSurroundings('knowledgeBase', path.value);
 });
 
