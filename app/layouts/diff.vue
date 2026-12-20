@@ -55,29 +55,49 @@ watch([branch, () => gitRepo.loading.value], async ([newHash, isLoading]) => {
   if (viewType.value === 'commit') {
     try {
       const logsResult = await gitRepo.getCommitLog(newHash, 2);
-      if (logsResult.ok && logsResult.data.length > 0) {
-        const logs = logsResult.data;
+      if (!logsResult.ok) {
+        console.error('[diff.vue] getCommitLog failed:', logsResult.reason);
+        const isNotFound = /could not find|not found|no such|invalid ref/i.test(logsResult.reason);
+        showError({
+           statusCode: isNotFound ? 404 : 500,
+           message: isNotFound ? 'Commit not found' : 'Failed to load commit',
+           data: { errorDescription: logsResult.reason, image: '/assets/error-tree.png' }
+        });
+        return;
+      }
+      if (logsResult.data.length === 0) {
+        console.error('[diff.vue] Commit not found:', newHash);
+        showError({
+           statusCode: 404,
+           message: 'Commit not found',
+           data: {
+              errorDescription: `The commit '${newHash}' does not exist in this repository.`,
+              image: '/assets/error-tree.png'
+           }
+        });
+        return;
+      }
+      const logs = logsResult.data;
 
         currentCommit.value = logs[0]!;
 
-        if (logs[1]) {
-          const diffResult = await gitRepo.getCommitDiff(logs[1].hash, logs[0]!.hash);
-          if (!diffResult.ok) {
-             console.error('[diff.vue] getCommitDiff failed:', diffResult.reason);
-             showError({
-                statusCode: 500,
-                message: 'Failed to load diff',
-                data: { errorDescription: diffResult.reason, image: '/assets/error-tree.png' }
-             });
-             return;
-          }
-          currentDiff.value = diffResult.data;
-          changedFiles.value = diffResult.data.files;
-        } else {
-          const filesResult = await gitRepo.getCommitFiles(logs[0]!.hash);
-          if (filesResult.ok) {
-             changedFiles.value = filesResult.data.map((f: string) => ({ path: f, type: 'add' as const } as unknown as DiffFile));
-          }
+      if (logs[1]) {
+        const diffResult = await gitRepo.getCommitDiff(logs[1].hash, logs[0]!.hash);
+        if (!diffResult.ok) {
+           console.error('[diff.vue] getCommitDiff failed:', diffResult.reason);
+           showError({
+              statusCode: 500,
+              message: 'Failed to load diff',
+              data: { errorDescription: diffResult.reason, image: '/assets/error-tree.png' }
+           });
+           return;
+        }
+        currentDiff.value = diffResult.data;
+        changedFiles.value = diffResult.data.files;
+      } else {
+        const filesResult = await gitRepo.getCommitFiles(logs[0]!.hash);
+        if (filesResult.ok) {
+           changedFiles.value = filesResult.data.map((f: string) => ({ path: f, type: 'add' as const } as unknown as DiffFile));
         }
       }
     } catch (e) {
@@ -107,8 +127,8 @@ const searchGroups = computed<CommandPaletteGroup[]>(() => [{
 </script>
 
 <template>
-  <UDashboardGroup 
-    unit="rem" 
+  <UDashboardGroup
+    unit="rem"
     :ui="{ base: 'fixed inset-0 top-10 flex overflow-hidden' }"
   >
     <UDashboardSidebar
@@ -124,7 +144,7 @@ const searchGroups = computed<CommandPaletteGroup[]>(() => [{
         class: 'rounded-full'
       }"
       class="bg-elevated/25"
-    >   
+    >
       <template #header>
         <USkeleton
           v-if="gitRepo.loading.value"
@@ -185,7 +205,7 @@ const searchGroups = computed<CommandPaletteGroup[]>(() => [{
       :color-mode="false"
     />
 
-    <UDashboardPanel 
+    <UDashboardPanel
       :id="repoName"
       :ui="{
         body: 'flex flex-col gap-4 sm:gap-6 flex-1 overflow-y-auto p-0 sm:p-6'

@@ -119,6 +119,7 @@ export default defineNuxtConfig({
       crawlLinks: true,
       routes: [
       '/',
+      '/404.html',
       '/repo/nuxt', 
       '/repo/curl',  
     ],
@@ -130,23 +131,15 @@ export default defineNuxtConfig({
       deployConfig: true,
       nodeCompat: true,
       pages: {
-        defaultRoutes: false,
-        routes: {
-          include: [
-            "/api/*",
-            "/webhooks/*",
-          ],
-          exclude: [
-            "/api/git-proxy/*",
-            "/__nuxt_content/content/sql_dump.txt",
-            "/__nuxt_content/knowledgeBase/sql_dump.txt",
-            "/__nuxt_content/articles/sql_dump.txt",
-            "/__nuxt_content/projects/sql_dump.txt",
-            "/__nuxt_content/stack/sql_dump.txt",
-            "/__nuxt_content/faq/sql_dump.txt",
-          ],
+          routes: {
+            exclude: [
+              '/articles/*',
+              '/assets/*',
+              '/knowledge-base/*',
+              '/projects/*',
+            ],
+          },
         },
-      },
     }
   },
 
