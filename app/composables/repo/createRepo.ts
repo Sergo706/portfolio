@@ -21,11 +21,15 @@ export function createGitRepo(repoName: string, initialBranch?: string) {
   const tags = ref<string[]>();
   
   const router = useRouter();
+  const runtimeConfig = useRuntimeConfig();
 
   const fsName = `portfolio-${repoName}`;
   const dir = `/${repoName}`;
   const corsProxy = '/api/git-proxy';
-  const repoUrl = import.meta.client ? `${window.location.origin}${corsProxy}/${repoName}.git` : '';
+  const gitRepoBaseUrl = runtimeConfig.public.gitRepoBaseUrl.trim().replace(/\/+$/, '');
+  const repoUrl = import.meta.client
+    ? `${gitRepoBaseUrl.length > 0 ? gitRepoBaseUrl : `${window.location.origin}${corsProxy}`}/${repoName}.git`
+    : '';
   
   let nativeWorker: Worker | null = null;
   let remoteWorker: Comlink.Remote<typeof GitWorkerClass> | null = null;

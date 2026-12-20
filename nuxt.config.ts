@@ -128,7 +128,29 @@ export default defineNuxtConfig({
     preset: "cloudflare-pages",
     cloudflare: {
       deployConfig: true,
-      nodeCompat:true
+      nodeCompat: true,
+      pages: {
+        defaultRoutes: false,
+        routes: {
+          include: [
+            "/api/*",
+            "/webhooks/*",
+            "/repo/*",
+            "/__nuxt_content/*",
+            "/__nuxt_island/*",
+            "/__og-image__/*",
+            "/robots.txt",
+          ],
+          exclude: [
+            "/__nuxt_content/content/sql_dump.txt",
+            "/__nuxt_content/knowledgeBase/sql_dump.txt",
+            "/__nuxt_content/articles/sql_dump.txt",
+            "/__nuxt_content/projects/sql_dump.txt",
+            "/__nuxt_content/stack/sql_dump.txt",
+            "/__nuxt_content/faq/sql_dump.txt",
+          ],
+        },
+      },
     }
   },
 
@@ -164,6 +186,9 @@ export default defineNuxtConfig({
     webhookSecret: '',
     githubToken: '',
     privateResendApiKey: '',
+    public: {
+      gitRepoBaseUrl: '',
+    },
   },
   ogImage: {
     zeroRuntime: true,
