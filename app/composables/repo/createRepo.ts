@@ -25,10 +25,9 @@ export function createGitRepo(repoName: string, initialBranch?: string) {
 
   const fsName = `portfolio-${repoName}`;
   const dir = `/${repoName}`;
-  const corsProxy = '/api/git-proxy';
   const gitRepoBaseUrl = runtimeConfig.public.gitRepoBaseUrl.trim().replace(/\/+$/, '');
-  const repoUrl = import.meta.client
-    ? `${gitRepoBaseUrl.length > 0 ? gitRepoBaseUrl : `${window.location.origin}${corsProxy}`}/${repoName}.git`
+  const repoUrl = import.meta.client && gitRepoBaseUrl
+    ? `${gitRepoBaseUrl}/${repoName}.git`
     : '';
   
   let nativeWorker: Worker | null = null;

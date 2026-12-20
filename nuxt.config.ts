@@ -135,13 +135,9 @@ export default defineNuxtConfig({
           include: [
             "/api/*",
             "/webhooks/*",
-            "/repo/*",
-            "/__nuxt_content/*",
-            "/__nuxt_island/*",
-            "/__og-image__/*",
-            "/robots.txt",
           ],
           exclude: [
+            "/api/git-proxy/*",
             "/__nuxt_content/content/sql_dump.txt",
             "/__nuxt_content/knowledgeBase/sql_dump.txt",
             "/__nuxt_content/articles/sql_dump.txt",
@@ -187,7 +183,7 @@ export default defineNuxtConfig({
     githubToken: '',
     privateResendApiKey: '',
     public: {
-      gitRepoBaseUrl: '',
+      gitRepoBaseUrl: 'https://git.riavzon.com/repos',
     },
   },
   ogImage: {
