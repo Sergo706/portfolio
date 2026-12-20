@@ -10,11 +10,9 @@ The site is statically generated; however, the Git viewer is purely client-side.
 
 Beyond standard portfolio features, this repository serves as a serverless, read-only Git infrastructure. It includes a custom-built Git repository viewer that parses bare repositories natively in the browser. Instead of exposing repository contents through an API, the application downloads Git packfiles via the Git Dumb HTTP protocol and reconstructs the repository client-side using [isomorphic-git](https://isomorphic-git.org/). Trees, blobs, commits, history, and diffs are derived directly from Git objects in the browser.
 
-> The Git repository viewer uses a custom [Nitro](https://nitro.build/) API proxy (`/api/git-proxy`) to fetch static Git objects (`.pack`, `info/refs`) from a private [Cloudflare R2](https://developers.cloudflare.com/r2/) bucket via the Dumb HTTP protocol, rendering them entirely client-side.
-
-> [Cloudflare](https://www.cloudflare.com/) is optional. You can point the proxy to a local path where you store all your repositories and serve them directly from there.
-
 > The Git features will not work properly on massive repositories (QEMU, the Linux kernel, etc.). For this scale, consider looking into [cgit](https://git.zx2c4.com/cgit/about/) or similar.
+
+> **Note:** [Cloudflare](https://www.cloudflare.com/) (serving bare repos directly from a public [R2](https://developers.cloudflare.com/r2/) custom domain) is no longer optional. Proxying Git objects through the `/api/git-proxy` Nitro endpoint became expensive and unsustainable under heavy traffic spikes, so the proxy was removed. To view the diff or grab the original proxy/self-hosted implementation, see commit [`7773f16`](https://riavzon.com/repo/portfolio/commit/7773f16bc46752e863a93605538e476a9dbed9b7). The old URL (`https://riavzon.com/api/git-proxy/portfolio.git`) no longer works—use [`https://git.riavzon.com/repos/portfolio.git`](https://git.riavzon.com/repos/portfolio.git) instead.
 
 ## Features
 
@@ -117,7 +115,7 @@ cd portfolio
 Or:
 
 ```bash
-git clone https://riavzon.com/api/git-proxy/portfolio.git
+git clone https://git.riavzon.com/repos/portfolio.git
 ```
 
 Install dependencies:
