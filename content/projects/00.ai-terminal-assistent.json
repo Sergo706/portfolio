@@ -1,10 +1,10 @@
 {
-  "name": "Terminal Assistent",
+  "name": "Terminal Assistant",
   "image": "/projects/terminal-assistent.jpeg",
   "github": "https://github.com/Sergo706/terminal-assistant",
   "isPublicRepo": true,
   "release": "2026",
   "date": "2026",
-  "featured": true,
+  "featured": false,
   "description": "Terminal AI assistant built on @riavzon/ai: persistent, resumable shell conversations with local RAG search, web search, a confirmation-gated bash tool, and MCP servers for ffmpeg video editing, headless Chrome, yt-dlp downloads, and filesystem access."
 }
